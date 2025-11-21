@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atelier Lettre de Motivation CAP AEPE</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container { max-width: 1200px; margin: 0 auto; }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            padding: 30px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p { font-size: 1.2em; opacity: 0.95; }
+        
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .section-title {
+            font-size: 1.8em;
+            color: #667eea;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .emoji { font-size: 1.5em; }
+        
+        .question {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .question-label {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .question input, .question textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1em;
+        }
+        
+        .question textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .conseil {
+            background: linear-gradient(135deg, #e3f9ff 0%, #d4f1ff 100%);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 10px;
+            border-left: 4px solid #48dbfb;
+            font-size: 0.95em;
+            color: #2c3e50;
+        }
+        
+        .conseil strong { color: #0984e3; display: block; margin-bottom: 5px; }
+        
+        .tip-box {
+            background: linear-gradient(135deg, #fff9e6 0%, #ffe8cc 100%);
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 4px solid #feca57;
+        }
+        
+        .tip-box strong { color: #f39c12; display: block; margin-bottom: 8px; }
+        
+        .structure-reminder {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 4px solid #4caf50;
+        }
+        
+        .structure-reminder h3 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .structure-reminder ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .structure-reminder li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #1b5e20;
+        }
+        
+        .structure-reminder li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4caf50;
+            font-weight: bold;
+        }
+        
+        .generate-btn {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.4em;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+            margin: 30px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .generate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+        
+        .letter-preview {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            line-height: 1.5;
+            font-size: 0.85em;
+            font-family: 'Times New Roman', serif;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+        
+        .letter-preview [contenteditable="true"] {
+            outline: none;
+            cursor: text;
+        }
+        
+        .letter-preview [contenteditable="true"]:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .letter-preview [contenteditable="true"]:focus {
+            background-color: #fff3cd;
+        }
+        
+        .letter-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.2em;
+        }
+        
+        .letter-sender {
+            text-align: left;
+            flex: 1;
+            font-size: 0.9em;
+        }
+        
+        .letter-recipient {
+            text-align: right;
+            flex: 1;
+            font-size: 0.9em;
+        }
+        
+        .letter-date {
+            text-align: right;
+            margin-bottom: 1em;
+            font-size: 0.9em;
+        }
+        
+        .hidden { display: none; }
+        
+        .print-btn {
+            display: block;
+            margin: 20px auto;
+            padding: 15px 40px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .print-btn:hover {
+            background: #229954;
+        }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .header, .section, .generate-btn, .print-btn { display: none !important; }
+            .letter-preview { box-shadow: none; margin: 0; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✉️ ATELIER : Ma Lettre de Motivation</h1>
+            <p>Rédigez votre lettre type pour le CAP AEPE</p>
+        </div>
+
+        <div class="section">
+            <div class="structure-reminder">
+                <h3>📋 Rappel : Structure d'une lettre de motivation</h3>
+                <ul>
+                    <li><strong>En-tête :</strong> Vos coordonnées + Coordonnées de l'employeur + Date</li>
+                    <li><strong>Objet :</strong> Précisez votre demande (stage, emploi, alternance...)</li>
+                    <li><strong>Paragraphe 1 - VOUS :</strong> Présentez-vous et expliquez votre demande</li>
+                    <li><strong>Paragraphe 2 - POURQUOI EUX :</strong> Expliquez pourquoi vous voulez travailler DANS CETTE structure</li>
+                    <li><strong>Paragraphe 3 - MOI + EUX :</strong> Montrez ce que vous apportez (qualités, compétences, expériences)</li>
+                    <li><strong>Conclusion :</strong> Demandez un entretien et formule de politesse</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title"><span class="emoji">📝</span> Partie 1 : En-tête de la lettre</h2>
+            
+            <div class="question">
+                <div class="question-label">VOS coordonnées (prénom, nom, adresse, téléphone, email) :</div>
+                <textarea id="coordonnees" placeholder="Écrivez vos coordonnées complètes..."></textarea>
+                <div class="conseil">
+                    <strong>💡 Conseil :</strong>
+                    Mettez chaque information sur une ligne différente. Exemple : Prénom NOM / Adresse / Téléphone / Email
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-label">Coordonnées du DESTINATAIRE (nom structure + adresse) :</div>
+                <textarea id="destinataire" placeholder="Écrivez les coordonnées de la structure..."></textarea>
+                <div class="conseil">
+                    <strong>💡 Conseil :</strong>
+                    Si vous ne connaissez pas le nom du directeur, écrivez simplement le nom de la structure.
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-label">Lieu (votre ville) :</div>
+                <input type="text" id="lieu" placeholder="Ex: Montbrison">
+            </div>
+
+            <div class="question">
+                <div class="question-label">Objet de votre lettre (méthode SMART) :</div>
+                <input type="text" id="objet" placeholder="Ex: Objet : Demande de stage de 7 semaines en crèche - CAP AEPE - Du 3 mars au 18 avril 2025">
+                <div class="conseil">
+                    <strong>💡 Conseil SMART :</strong>
+                    Soyez précis : type + durée + structure + diplôme + dates
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title"><span class="emoji">👋</span> Partie 2 : Introduction (Paragraphe 1)</h2>
+            
+            <div class="tip-box">
+                <strong>📌 Objectif :</strong>
+                Présentez-vous brièvement et expliquez ce que vous demandez
+            </div>
+            
+            <div class="question">
+                <div class="question-label">Rédigez votre paragraphe d'introduction :</div>
+                <textarea id="paragraphe1" placeholder="Commencez par : Madame, Monsieur, puis présentez-vous..."></textarea>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title"><span class="emoji">🏢</span> Partie 3 : Pourquoi CETTE structure ? (Paragraphe 2)</h2>
+            
+            <div class="tip-box">
+                <strong>📌 Objectif :</strong>
+                Montrez que vous vous êtes renseigné(e) sur la structure
+            </div>
+            
+            <div class="question">
+                <div class="question-label">Rédigez votre paragraphe sur la structure :</div>
+                <textarea id="paragraphe2" placeholder="Expliquez pourquoi vous voulez travailler dans CETTE structure..."></textarea>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title"><span class="emoji">⭐</span> Partie 4 : Ce que VOUS apportez (Paragraphe 3)</h2>
+            
+            <div class="tip-box">
+                <strong>📌 Objectif :</strong>
+                Expliquez pourquoi VOUS êtes la bonne personne
+            </div>
+            
+            <div class="question">
+                <div class="question-label">Rédigez votre paragraphe sur vos qualités :</div>
+                <textarea id="paragraphe3" placeholder="Parlez de vos qualités, compétences et motivation..."></textarea>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title"><span class="emoji">🎯</span> Partie 5 : Conclusion</h2>
+            
+            <div class="tip-box">
+                <strong>📌 Objectif :</strong>
+                Proposez un entretien et terminez poliment
+            </div>
+            
+            <div class="question">
+                <div class="question-label">Rédigez votre conclusion :</div>
+                <textarea id="conclusion" placeholder="Proposez un entretien et formule de politesse..."></textarea>
+            </div>
+
+            <div class="question">
+                <div class="question-label">Votre signature (Prénom NOM) :</div>
+                <input type="text" id="signature" placeholder="Ex: Marie DUPONT">
+                <div class="conseil">
+                    <strong>💡 Conseil :</strong>
+                    Écrivez votre prénom suivi de votre NOM en majuscules
+                </div>
+            </div>
+        </div>
+
+        <button class="generate-btn" onclick="generateLetter()">🔄 VOIR MA LETTRE COMPLÈTE</button>
+
+        <div id="preview-section" class="section hidden">
+            <h2 class="section-title"><span class="emoji">📄</span> Votre lettre de motivation</h2>
+            
+            <div class="tip-box">
+                <strong>✅ Bravo !</strong>
+                Cliquez sur n'importe quelle partie pour la modifier directement. Vérifiez tout puis imprimez !
+            </div>
+            
+            <div class="letter-preview" id="letter-content"></div>
+            
+            <button class="print-btn" onclick="window.print()">🖨️ Imprimer ma lettre</button>
+        </div>
+    </div>
+
+    <script>
+        function generateLetter() {
+            const coordonnees = document.getElementById('coordonnees').value || '[Vos coordonnées]';
+            const destinataire = document.getElementById('destinataire').value || '[Coordonnées du destinataire]';
+            const lieu = document.getElementById('lieu').value || '[Votre ville]';
+            const objet = document.getElementById('objet').value || '[Objet de la lettre]';
+            
+            const paragraphe1 = document.getElementById('paragraphe1').value || '[Paragraphe 1]';
+            const paragraphe2 = document.getElementById('paragraphe2').value || '[Paragraphe 2]';
+            const paragraphe3 = document.getElementById('paragraphe3').value || '[Paragraphe 3]';
+            const conclusion = document.getElementById('conclusion').value || '[Conclusion]';
+            const signature = document.getElementById('signature').value || '[Votre signature]';
+            
+            const today = new Date();
+            const dateStr = today.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+            
+            const letterHTML = `
+                <div class="letter-header">
+                    <div class="letter-sender" contenteditable="true">${coordonnees.replace(/\n/g, '<br>')}</div>
+                    <div class="letter-recipient" contenteditable="true">${destinataire.replace(/\n/g, '<br>')}</div>
+                </div>
+                
+                <div class="letter-date" contenteditable="true">
+                    ${lieu}, le ${dateStr}
+                </div>
+                
+                <div style="margin: 0.8em 0 0.3em 0; font-weight: bold;" contenteditable="true">
+                    ${objet}
+                </div>
+
+                <div style="margin-bottom: 0.3em; text-align: justify;" contenteditable="true">
+                    ${paragraphe1}
+                </div>
+
+                <div style="margin-bottom: 0.3em; text-align: justify;" contenteditable="true">
+                    ${paragraphe2}
+                </div>
+
+                <div style="margin-bottom: 0.3em; text-align: justify;" contenteditable="true">
+                    ${paragraphe3}
+                </div>
+
+                <div style="margin-bottom: 1.5em; text-align: justify;" contenteditable="true">
+                    ${conclusion}
+                </div>
+
+                <div style="text-align: right; margin-top: 2em;" contenteditable="true">
+                    ${signature}
+                </div>
+            `;
+            
+            document.getElementById('letter-content').innerHTML = letterHTML;
+            document.getElementById('preview-section').classList.remove('hidden');
+            document.getElementById('preview-section').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
